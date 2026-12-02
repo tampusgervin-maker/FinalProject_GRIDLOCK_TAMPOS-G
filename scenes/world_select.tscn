@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cnnkunwaecx4"]
+
+[ext_resource type="Script" uid="uid://clgdh0adbwquw" path="res://scripts/world_select.gd" id="1_ws"]
+[ext_resource type="Texture2D" uid="uid://cb5h0y6spqh81" path="res://assets/warehousebackground.jpg" id="2_qxscb"]
+
+[node name="WorldSelect" type="Control" unique_id=405939866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ws")
+
+[node name="BackgroundSprite" type="TextureRect" parent="." unique_id=619298760]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qxscb")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GreenOverlay" type="ColorRect" parent="BackgroundSprite" unique_id=1787828778]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.18039216, 0.13333334, 0.47058824)

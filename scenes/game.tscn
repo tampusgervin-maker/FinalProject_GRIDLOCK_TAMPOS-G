@@ -1,0 +1,271 @@
+[gd_scene format=4 uid="uid://bpwgy7a435xmg"]
+
+[ext_resource type="Script" uid="uid://dmosw2mv4xo4r" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Texture2D" uid="uid://bcq8b1gg1mf1q" path="res://assets/background.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://b0p04tlyphqpq" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Texture2D" uid="uid://duosjdbwnfmga" path="res://assets/floor.png" id="4_0tnpc"]
+[ext_resource type="Script" uid="uid://d3v58gd6jeojq" path="res://scripts/board_preview.gd" id="4_preview"]
+[ext_resource type="PackedScene" path="res://scenes/completion_panel.tscn" id="5_completion"]
+[ext_resource type="Texture2D" uid="uid://cyllg4t2tu6js" path="res://assets/wall.png" id="5_vtaks"]
+[ext_resource type="Texture2D" uid="uid://b1fferapk5487" path="res://assets/target.png" id="6_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://c0h7r5pca58e0" path="res://scenes/shop_panel.tscn" id="6_shop"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tnpc"]
+texture = ExtResource("4_0tnpc")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vtaks"]
+texture = ExtResource("5_vtaks")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvpfn"]
+texture = ExtResource("6_kvpfn")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dinhu"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_0tnpc")
+sources/1 = SubResource("TileSetAtlasSource_vtaks")
+sources/2 = SubResource("TileSetAtlasSource_kvpfn")
+
+[node name="Game" type="Control" unique_id=1216413792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="Background" type="TextureRect" parent="." unique_id=269001824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Header" type="PanelContainer" parent="." unique_id=696142186]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 66.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="Header" unique_id=296855356]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Header/HBox" unique_id=972066103]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.5, 0.16, 1)
+theme_override_font_sizes/font_size = 30
+text = "GRIDLOCK"
+
+[node name="Spacer" type="Control" parent="Header/HBox" unique_id=748579409]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HomeButton" type="Button" parent="Header/HBox" unique_id=1663554861]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Home"
+
+[node name="PrevButton" type="Button" parent="Header/HBox" unique_id=314769014]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Prev"
+
+[node name="NextButton" type="Button" parent="Header/HBox" unique_id=1479502884]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next >"
+
+[node name="UndoButton" type="Button" parent="Header/HBox" unique_id=1778390794]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Undo (Z)"
+
+[node name="ResetButton" type="Button" parent="Header/HBox" unique_id=591423840]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart (R)"
+
+[node name="ShopButton" type="Button" parent="Header/HBox" unique_id=370426111]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shop"
+
+[node name="GameArea" type="Control" parent="." unique_id=137919404]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Board" type="Node2D" parent="GameArea" unique_id=1897279076]
+unique_name_in_owner = true
+position = Vector2(267.14288, 32)
+scale = Vector2(1.2946428, 1.2946428)
+script = ExtResource("4_preview")
+
+[node name="Terrain" type="TileMapLayer" parent="GameArea/Board" unique_id=851640098]
+unique_name_in_owner = true
+tile_map_data = PackedByteArray("AAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAABAAUAAAAAAAAAAAABAAEAAAAAAAAAAAACAAMAAAAAAAAAAAACAAEAAAAAAAAAAAADAAMAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAMAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAMAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAMAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAIAAYAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_dinhu")
+
+[node name="Targets" type="TileMapLayer" parent="GameArea/Board" unique_id=1076108956]
+unique_name_in_owner = true
+tile_map_data = PackedByteArray("AAAEAAIAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_dinhu")
+
+[node name="Crates" type="Node2D" parent="GameArea/Board" unique_id=73662089]
+unique_name_in_owner = true
+
+[node name="Player" parent="GameArea/Board" unique_id=1457151469 instance=ExtResource("3_player")]
+unique_name_in_owner = true
+position = Vector2(256, 256)
+
+[node name="LevelInformation" type="VBoxContainer" parent="GameArea" unique_id=1571445290]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 236.0
+offset_bottom = 96.0
+
+[node name="LevelNumber" type="Label" parent="GameArea/LevelInformation" unique_id=2046754278]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.5, 0.16, 1)
+text = "LEVEL 1 / 4"
+
+[node name="LevelName" type="Label" parent="GameArea/LevelInformation" unique_id=1621624724]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Level name"
+autowrap_mode = 2
+
+[node name="Statistics" type="VBoxContainer" parent="GameArea" unique_id=324778612]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 220.0
+grow_horizontal = 0
+
+[node name="LivesLabel" type="Label" parent="GameArea/Statistics" unique_id=833647671]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.5, 0.16, 1)
+text = "Lives   3 / 5"
+
+[node name="CoinsLabel" type="Label" parent="GameArea/Statistics" unique_id=1067283226]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.5, 0.16, 1)
+text = "Coins   10"
+
+[node name="MovesLabel" type="Label" parent="GameArea/Statistics" unique_id=528138336]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Moves   0"
+
+[node name="PushesLabel" type="Label" parent="GameArea/Statistics" unique_id=1796803866]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pushes  0"
+
+[node name="TimeLabel" type="Label" parent="GameArea/Statistics" unique_id=276039847]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Time   0:00"
+
+[node name="SecuredLabel" type="Label" parent="GameArea/Statistics" unique_id=1764400780]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Crates  0 / 0"
+
+[node name="SecuredBar" type="ProgressBar" parent="GameArea/Statistics" unique_id=1084431808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="TouchControls" type="GridContainer" parent="." unique_id=1550213707]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -146.0
+offset_right = 102.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="SpacerLeft" type="Control" parent="TouchControls" unique_id=1988500034]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="UpButton" type="Button" parent="TouchControls" unique_id=29166644]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "^"
+
+[node name="SpacerRight" type="Control" parent="TouchControls" unique_id=1784550092]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="LeftButton" type="Button" parent="TouchControls" unique_id=2021302038]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "<"
+
+[node name="DownButton" type="Button" parent="TouchControls" unique_id=1041953171]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "v"
+
+[node name="RightButton" type="Button" parent="TouchControls" unique_id=680697214]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = ">"
+
+[node name="CompletionPanel" parent="." unique_id=1520165874 instance=ExtResource("5_completion")]
+visible = false
+
+[node name="ShopOverlay" parent="." unique_id=1233302938 instance=ExtResource("6_shop")]
+visible = false
+layout_mode = 1

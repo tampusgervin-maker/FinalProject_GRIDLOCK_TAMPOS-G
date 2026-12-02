@@ -1,0 +1,9 @@
+{
+    "[gdscript]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false
+    },
+    // Set this to your Godot 4 executable so VS Code can run/debug the game:
+    "godotTools.editorPath.godot4": ""
+}

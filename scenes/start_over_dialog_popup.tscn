@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bhfhhej8m6lpq"]
+
+[ext_resource type="Script" uid="uid://dus0snpxbxly3" path="res://scripts/start_over_dialog_popup.gd" id="1_g3ia6"]
+
+[node name="StartOverDialogPopup" type="CanvasLayer" unique_id=396694816]
+script = ExtResource("1_g3ia6")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=405523817]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.11764706)
+
+[node name="DialogWindow" type="PanelContainer" parent="Overlay" unique_id=1591384279]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/DialogWindow" unique_id=400354150]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Overlay/DialogWindow/VBoxContainer" unique_id=538727359]
+layout_mode = 2
+text = "Start Over?"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Overlay/DialogWindow/VBoxContainer" unique_id=1693385489]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Are you sure you wish to start a new game? 
+This will reset all your current progress.
+"
+
+[node name="ButtonBlock" type="HBoxContainer" parent="Overlay/DialogWindow/VBoxContainer" unique_id=1577595628]
+layout_mode = 2
+alignment = 1
+
+[node name="ConfirmBtn" type="Button" parent="Overlay/DialogWindow/VBoxContainer/ButtonBlock" unique_id=1792106467]
+layout_mode = 2
+text = "Yes, Start Over"
+
+[node name="CancelBtn" type="Button" parent="Overlay/DialogWindow/VBoxContainer/ButtonBlock" unique_id=2084847319]
+layout_mode = 2
+text = "Cancel
+
+"
